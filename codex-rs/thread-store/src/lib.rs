@@ -10,6 +10,7 @@ mod live_thread;
 mod local;
 mod store;
 mod thread_metadata_sync;
+mod timestamps;
 mod types;
 
 pub use error::ThreadStoreError;
