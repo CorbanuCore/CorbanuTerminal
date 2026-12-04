@@ -547,9 +547,7 @@ where
 }
 
 fn parse_rfc3339_non_optional(value: &str) -> Option<DateTime<Utc>> {
-    DateTime::parse_from_rfc3339(value)
-        .ok()
-        .map(|dt| dt.with_timezone(&Utc))
+    crate::timestamps::parse_rfc3339(value).ok()
 }
 
 #[cfg(test)]

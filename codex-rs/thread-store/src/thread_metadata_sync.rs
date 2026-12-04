@@ -2,7 +2,6 @@ use std::time::Duration;
 use std::time::Instant;
 
 use chrono::DateTime;
-use chrono::NaiveDateTime;
 use chrono::Utc;
 use codex_git_utils::collect_git_info;
 use codex_git_utils::get_git_repo_root;
@@ -352,13 +351,7 @@ fn parse_memory_mode(value: &str) -> Option<ThreadMemoryMode> {
 }
 
 fn parse_session_timestamp(value: &str) -> Option<DateTime<Utc>> {
-    DateTime::parse_from_rfc3339(value)
-        .map(|timestamp| timestamp.with_timezone(&Utc))
-        .or_else(|_| {
-            NaiveDateTime::parse_from_str(value, "%Y-%m-%dT%H-%M-%S")
-                .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc))
-        })
-        .ok()
+    crate::timestamps::parse_session_timestamp(value)
 }
 
 fn thread_updated_at_touch() -> ThreadMetadataPatch {
